@@ -1,0 +1,21 @@
+.calculator{margin-top:28px;padding:24px;background:#fff;border:1px solid var(--border);border-radius:13px}
+.calculator-heading{display:flex;justify-content:space-between;align-items:start;gap:16px;margin-bottom:22px}
+.calculator-heading p,.calculator-actions p,.calculator-note{font-size:14px}
+.calculator-heading .pill{white-space:nowrap;font-size:14px}
+.calculator-fields{display:grid;grid-template-columns:repeat(3,minmax(90px,1fr)) minmax(160px,1.3fr) minmax(180px,1.5fr);gap:14px}
+.calculator-actions{display:flex;align-items:center;gap:18px;margin-top:20px}
+.calculator-note{margin-top:18px;color:#627187}
+.calculator-message{margin-top:16px;color:#9a3828;font-size:14px;line-height:1.5}
+.prediction-output{margin-top:22px;border-top:1px solid var(--border);padding-top:20px}
+.prediction-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.prediction-card{padding:18px 20px;border-radius:10px;background:#f0f5ff;border:1px solid #dce7ff}
+.prediction-card.experimental{background:#f3f6f9;border-color:var(--border)}
+.prediction-card h3{margin:0 0 8px;font-size:17px}
+.prediction-card strong{font-size:34px;font-variant-numeric:tabular-nums;letter-spacing:-.7px}
+.prediction-card .unit{font-size:16px;margin-left:8px;color:#52637a}
+.prediction-card p{font-size:14px;margin-top:7px}
+.prediction-context{font-size:14px;margin-top:12px;line-height:1.6}
+.prediction-warnings{background:#fff5e3;border:1px solid #f0d7a4;padding:12px 16px;border-radius:9px;margin:14px 0 0;font-size:14px;color:#79541c;line-height:1.6}
+.prediction-warnings ul{margin:6px 0 0;padding-left:20px}
+@media(max-width:1050px){.calculator-fields{grid-template-columns:repeat(3,minmax(0,1fr))}.calculator-fields label:last-child{grid-column:span 2}}
+@media(max-width:600px){.calculator{padding:18px}.calculator-heading{flex-direction:column}.calculator-fields{grid-template-columns:1fr 1fr}.calculator-fields label:last-child{grid-column:1 / -1}.calculator-actions{align-items:stretch;flex-direction:column;gap:10px}.prediction-cards{grid-template-columns:1fr}.prediction-card strong{font-size:30px}}

@@ -1,0 +1,22 @@
+Работа с тетрадкой
+
+1. Откройте папку проекта и дважды нажмите start_jupyter.cmd.
+2. Откроется JupyterLab в браузере с короткой тетрадкой notebooks/02_clean_francuz_upholstery.ipynb. В VS Code можно открыть этот файл напрямую и выбрать окружение .venv.
+3. Выберите ядро Python (fabric), если появится запрос.
+4. Запускайте ячейки сверху вниз сочетанием Shift+Enter.
+5. Сохраняйте изменения Ctrl+S. Для полной повторной проверки используйте Kernel → Restart Kernel and Run All Cells.
+6. Для остановки сервера нажмите Ctrl+C в окне запуска и подтвердите остановку. Закрытие вкладки браузера само по себе сервер не останавливает.
+
+Текущая исходная годовая выборка: data/francuz_year/francuz_raw.csv.
+Очищенная выборка прямых диванов: data/francuz_year/francuz_clean.csv.
+Первый эксперимент обучения: notebooks/03_first_training.ipynb. Откройте в VS Code, выберите Python (fabric) / .venv и выполните три ячейки по порядку. Повторный запуск воспроизводит обучение и перезаписывает результаты текущего эксперимента в outputs/first_training.
+Эксперимент на незнакомых габаритах: notebooks/04_unique_cases_training.ipynb, также три ячейки. Каталог 168 уникальных вариантов — data/francuz_year/francuz_unique_cases.csv; каталог 31 сочетания габаритов — francuz_unique_dimensions.csv в той же папке. Результаты второго опыта — outputs/unique_cases_training.
+Новая выборка за 01.12.2023–30.11.2026: data/francuz_three_years/francuz_clean.csv, 1 005 строк после исключения двух нормативов по 1 м. Просмотр и сравнение с годом: notebooks/05_three_year_dataset.ipynb (3 ячейки). Обучение на ней: notebooks/06_three_year_training.ipynb (3 ячейки), результаты и отдельные train.csv/test.csv — outputs/three_year_training. Размер глубиной 2000 мм подтверждён пользователем.
+Короткая тетрадка содержит три ячейки для загрузки, просмотра и сводки. Расход в выборке взят из спецификаций; фактическое списание ещё не получено.
+Старые пробные данные за один день сохранены в outputs/orders_2026-10-01, большая версия тетрадки — в notebooks/archive.
+
+JupyterLab и библиотеки установлены в .venv этого проекта; версии зафиксированы в requirements-lock.txt.
+Окружение использует установленный вместе с Codex Python 3.12.14. Если приложение удалит эту версию Python, окружение нужно будет пересоздать на доступном Python 3.12 и установить пакеты из requirements-lock.txt.
+Для пересоздания ядра после переустановки: .venv\Scripts\python.exe -m ipykernel install --sys-prefix --name fabric --display-name "Python (fabric)".
+
+Ноутбук работает локально с CSV и не подключается к 1С. В нём нет логинов или паролей.

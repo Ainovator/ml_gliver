@@ -1,0 +1,154 @@
+{
+  "target": "РасходПоСпецификации_погм",
+  "selected_model": "Ridge без мест",
+  "input_columns": [
+    "Ширина_мм",
+    "Глубина_мм",
+    "Высота_мм",
+    "КоличествоМест",
+    "Уровень",
+    "СемействоТкани"
+  ],
+  "features_used_by_selected_model": [
+    "Ширина_мм",
+    "Глубина_мм",
+    "Высота_мм",
+    "Уровень",
+    "СемействоТкани"
+  ],
+  "seed": 42,
+  "test_fraction_of_dimension_groups": 0.25,
+  "cv_folds": 4,
+  "split": {
+    "train": {
+      "rows": 486,
+      "dimension_groups": 35,
+      "full_configurations": 263
+    },
+    "test": {
+      "rows": 472,
+      "dimension_groups": 12,
+      "full_configurations": 212
+    },
+    "excluded_related": {
+      "rows": 47,
+      "dimension_groups": 10,
+      "full_configurations": 38
+    }
+  },
+  "split_audit": {
+    "IDИзделия": 0,
+    "ГруппаРазмеров": 0,
+    "ГруппаВарианта": 0,
+    "ГруппаЗаказа": 0,
+    "КодСпецификации": 0,
+    "project_id_raw": 0,
+    "design_id_raw": 0
+  },
+  "selection": "lowest grouped out-of-fold mean-per-dimension MAE on training only",
+  "weighting": "equal total weight per full configuration, recomputed per fit",
+  "cv_metrics": [
+    {
+      "Модель": "Ridge без мест",
+      "MAE_по_размерам_м": 0.21765219641673017,
+      "MAE_по_вариантам_м": 0.13761484512559707,
+      "MAE_м": 0.1287724849090215,
+      "RMSE_м": 0.19183271314230096,
+      "В_пределах_0.5м_%": 97.7366255144033
+    },
+    {
+      "Модель": "Ridge + места",
+      "MAE_по_размерам_м": 0.23490554242835765,
+      "MAE_по_вариантам_м": 0.1558794051290733,
+      "MAE_м": 0.14363124800120067,
+      "RMSE_м": 0.20602644882829269,
+      "В_пределах_0.5м_%": 97.7366255144033
+    },
+    {
+      "Модель": "RandomForest без мест",
+      "MAE_по_размерам_м": 0.45653767711088766,
+      "MAE_по_вариантам_м": 0.3925556545473598,
+      "MAE_м": 0.3011395872069198,
+      "RMSE_м": 0.5058574414577857,
+      "В_пределах_0.5м_%": 76.13168724279835
+    },
+    {
+      "Модель": "RandomForest + места",
+      "MAE_по_размерам_м": 0.45744102756998856,
+      "MAE_по_вариантам_м": 0.3939704369334582,
+      "MAE_м": 0.3016492357627846,
+      "RMSE_м": 0.5075064146407844,
+      "В_пределах_0.5м_%": 76.13168724279835
+    },
+    {
+      "Модель": "Медиана",
+      "MAE_по_размерам_м": 1.4177523828770406,
+      "MAE_по_вариантам_м": 1.5114321926489223,
+      "MAE_м": 1.4627572016460897,
+      "RMSE_м": 1.590254528376063,
+      "В_пределах_0.5м_%": 3.7037037037037033
+    }
+  ],
+  "test_metrics": [
+    {
+      "Модель": "Ridge без мест",
+      "MAE_по_размерам_м": 0.17362353205669534,
+      "MAE_по_вариантам_м": 0.11037241590828131,
+      "MAE_м": 0.11661019796861379,
+      "RMSE_м": 0.15589870876488718,
+      "В_пределах_0.5м_%": 99.57627118644068
+    },
+    {
+      "Модель": "Медиана",
+      "MAE_по_размерам_м": 1.126541485756645,
+      "MAE_по_вариантам_м": 0.914027403414196,
+      "MAE_м": 0.8722457627118644,
+      "RMSE_м": 0.9921193715766399,
+      "В_пределах_0.5м_%": 32.6271186440678
+    }
+  ],
+  "test_max_absolute_error_m": 1.6459893097795604,
+  "test_errors_above_half_metre": 2,
+  "test_errors_above_one_metre": 1,
+  "test_unseen_fabric_rows": 35,
+  "train_numeric_ranges": {
+    "Ширина_мм": {
+      "min": 1200.0,
+      "max": 3000.0
+    },
+    "Глубина_мм": {
+      "min": 900.0,
+      "max": 2000.0
+    },
+    "Высота_мм": {
+      "min": 800.0,
+      "max": 850.0
+    },
+    "КоличествоМест": {
+      "min": 2,
+      "max": 4
+    }
+  },
+  "train_height_counts": {
+    "850.0": 484,
+    "800.0": 2
+  },
+  "test_height_counts": {
+    "850.0": 472
+  },
+  "confirmed_2000mm_sofa_partition": "train",
+  "data_sha256": "51730b492e452753f22a8fa4eea8cbb7c51b7c46106387b5a01c86c357339d82",
+  "versions": {
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "scikit-learn": "1.9.1"
+  },
+  "limitations": [
+    "Current specification norm, not actual or guaranteed historical consumption",
+    "Diagnostic experiment on already explored data; not a new external prospective test",
+    "Only exact dimension tuples held out; individual width/depth values may be familiar",
+    "Fabric-family spelling aliases are not fully reconciled",
+    "Historical construction versions and changes in norms are not modelled",
+    "47 dimension groups; test uncertainty is driven by groups, not 472 independent designs"
+  ]
+}

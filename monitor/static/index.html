@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Проверка расхода ткани</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/calculator.css"><link rel="stylesheet" href="/foam.css"><script src="/app.js" defer></script><script src="/calculator.js" defer></script></head>
+<body>
+<header class="topbar"><div class="brand"><span class="brand-icon">F</span><span>Француз<span class="brand-sub">ПРОВЕРКА МОДЕЛИ</span></span></div><div class="top-actions"><span id="connection" class="connection">Загрузка…</span><button id="connect" class="quiet">Подключение 1С</button></div></header>
+<main>
+<nav class="site-nav" aria-label="Разделы сайта"><a href="/" aria-current="page">Прогноз и проверки</a><a href="/foam">Драм и Фри: классификаторы</a></nav>
+<section class="intro"><div><div class="eyebrow">ПРЯМЫЕ ДИВАНЫ · КОМФОРТ И ПРЕМИУМ</div><h1>Проверка расхода ткани</h1><p>Закрытые изделия: прогноз модели и норматив из спецификации.</p></div><button id="import" class="primary">Загрузить из 1С</button></section>
+<section class="calculator" aria-labelledby="calculator-title">
+<div class="calculator-heading"><div><h2 id="calculator-title">Попробовать прогноз</h2><p>Француз / ДеФранс · прямой диван · расход основной обивки на одно изделие</p></div><span class="pill">Ridge и CatBoost</span></div>
+<form id="predict-form">
+<div class="calculator-fields">
+<label>Ширина, мм<input id="predict-width" name="width" type="number" min="1" max="10000" step="1" value="2100" required></label>
+<label>Глубина, мм<input id="predict-depth" name="depth" type="number" min="1" max="10000" step="1" value="1080" required></label>
+<label>Высота, мм<input id="predict-height" name="height" type="number" min="1" max="10000" step="1" value="850" required></label>
+<label>Уровень комфортности<select id="predict-comfort" name="comfort"><option>Комфорт</option><option>Премиум</option></select></label>
+<label>Семейство ткани<select id="predict-family" name="family" required><option value="">Загрузка тканей…</option></select></label>
+</div>
+<div class="calculator-actions"><button id="predict-submit" class="primary" type="submit" disabled>Рассчитать расход</button><p>Пробные расчёты не добавляются в статистику проверок.</p></div>
+</form>
+<div id="predict-message" class="calculator-message" role="status" hidden></div>
+<div id="predict-result" class="prediction-output" aria-live="polite" hidden></div>
+<p class="calculator-note">Оценка норматива обивки, без технических тканей и дополнительного запаса. Цвет ткани и количество мест текущие модели отдельно не учитывают.</p>
+</section>
+<div class="context"><span class="pill">Проверка закрытых изделий</span><span id="model-name">Ridge</span><span>Расчёт на одно изделие</span><span id="updated"></span></div>
+<section class="metrics" aria-label="Показатели проверки">
+<article class="metric main-metric"><span>Количество проверок</span><strong id="k-count">—</strong><small>уникальных строк изделий</small></article>
+<article class="metric"><span>Средняя ошибка</span><strong id="k-mae">—</strong><small>погонных метров</small></article>
+<article class="metric"><span>Максимальная ошибка</span><strong id="k-max">—</strong><small>погонных метров</small></article>
+<article class="metric"><span>Средняя ошибка, %</span><strong id="k-mape">—</strong><small>от норматива каждого изделия</small></article>
+<article class="metric"><span>Средняя ошибка себестоимости</span><strong id="k-cost">—</strong><small>только стоимость обивки</small></article>
+<article class="metric"><span>Максимальная ошибка себестоимости</span><strong id="k-costmax">—</strong><small>только стоимость обивки</small></article>
+</section>
+<section class="price-strip"><div><b id="coverage">Закупочные цены загружаются…</b><p>Последняя закупка в 1С на дату обновления, за погонный метр. Ошибки считаются по модулю.</p></div><div class="price-actions"><label>Цена<select id="vat"><option value="net">Без НДС</option><option value="gross">С НДС</option></select></label><button id="prices" class="secondary">Обновить цены</button></div></section>
+<div id="notice" class="notice" role="status" hidden></div>
+<section class="journal"><div class="journal-heading"><div><h2>Изделия и результаты</h2><p id="table-caption">Вне обучающей выборки</p></div><button id="export" class="secondary">Скачать CSV</button></div>
+<div class="filters"><label class="search">Поиск<input id="search" type="search" placeholder="Заказ, ткань или спецификация"></label><label>Конфигурация<select id="comfort"><option value="">Все уровни</option><option>Комфорт</option><option>Премиум</option></select></label><label>Выборка<select id="cohort"><option value="">Тест и новые изделия</option value="test">Отложенный тест</option><option value="new">Новые из 1С</option></select></label><label>Сортировка<select id="sort"><option value="error">Большая ошибка сверху</option><option value="date">Последние закрытые</option><option value="cost">Большая ошибка в ₽</option></select></label></div>
+<div class="table-scroll"><table><thead><tr><th>Заказ / изделие</th><th>Габариты, мм</th><th>Обивка</th><th class="num">Прогноз<br><small>пог. м</small></th><th class="num">Норматив 1С<br><small>пог. м</small></th><th class="num">Ошибка<br><small>пог. м / %</small></th><th class="num">Цена ткани<br><small>₽ / пог. м</small></th><th class="num">Ошибка<br><small>₽</small></th></tr></thead><tbody id="rows"><tr><td colspan="8" class="empty">Загружаем результаты…</td></tr></tbody></table></div>
+<div class="pagination"><span id="page-info"></span><div><button id="prev" class="secondary">Назад</button><button id="next" class="secondary">Далее</button></div></div></section>
+<footer><p><b>Что означает результат?</b> Сравнение с текущей спецификацией, а не с фактическим списанием ткани. Ошибка в рублях — денежный эквивалент отклонения, а не доказанный убыток.</p><p>Учебные и связанные с ними строки не входят в проверки. Повторы загрузки не увеличивают количество изделий. Цены не включают доставку; отсутствие цены не считается нулём.</p></footer>
+</main>
+<dialog id="import-dialog"><form id="import-form"><div class="dialog-heading"><h2>Проверить закрытые изделия</h2><button type="button" class="close" data-close>Закрыть</button></div><p>Выберите период завершения производства. Данные в 1С не изменяются.</p><div class="two-columns"><label>С<input name="start" id="start-date" type="date" value="2026-11-01" required></label><label>По, включительно<input name="end" id="end-date" type="date" value="2026-12-01" required></label></div><label class="checkbox"><input name="prices" type="checkbox" checked> Обновить закупочные цены</label><p class="muted">Берём только подходящие прямые диваны и сопоставленную обивку. Неполные данные и нормативы до 2 м на большой диван пропускаются.</p><button class="primary" type="submit">Загрузить и проверить</button></form></dialog>
+<dialog id="connect-dialog"><form id="connect-form"><div class="dialog-heading"><h2>Подключение к 1С</h2><button type="button" class="close" data-close>Закрыть</button></div><p>Доступ к предоставленному MCP-серверу. Пароль хранится только в памяти приложения до его остановки.</p><label>Логин<input name="user" autocomplete="username" required></label><label>Пароль<input name="password" type="password" autocomplete="current-password" required></label><button class="primary" type="submit">Использовать доступ</button></form></dialog>
+<dialog id="details-dialog"><div class="dialog-heading"><h2>Строка изделия</h2><button class="close" data-close>Закрыть</button></div><div id="details"></div></dialog>
+</body></html>

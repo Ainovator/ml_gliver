@@ -1,0 +1,9 @@
+{
+  "config": {
+    "depth": 2,
+    "l2_leaf_reg": 3,
+    "seats": true
+  },
+  "iterations": 600,
+  "cv_MAE_per_dimension": 0.18823025062757004
+}

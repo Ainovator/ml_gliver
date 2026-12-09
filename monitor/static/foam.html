@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Драм и Фри — классификаторы и расход</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/foam.css"><script src="/foam.js" defer></script></head>
+<body><header class="topbar"><div class="brand"><span class="brand-icon">F</span><span>Расход ткани<span class="brand-sub">ДРАМ И ФРИ · ИССЛЕДОВАНИЕ ДАННЫХ</span></span></div><a class="top-link" href="/">К прогнозам Французов</a></header>
+<main><nav class="site-nav" aria-label="Разделы сайта"><a href="/">Прогноз и проверки</a><a href="/foam" aria-current="page">Драм и Фри: классификаторы</a></nav>
+<section class="intro"><div><div class="eyebrow">ЗАВЕРШЁННЫЕ ИЗДЕЛИЯ · ВЫГРУЗКА ИЗ 1С</div><h1>Драм и Фри</h1><p>Классификаторы, конструкция и расход ткани — до начала обучения.</p></div><span class="period">01.12.2024 — 30.11.2026</span></section>
+<p id="snapshot" class="snapshot">Загружаем данные…</p>
+<div id="load-error" class="notice bad" role="alert" hidden></div>
+<section class="foam-metrics" aria-label="Сводка выборки">
+<article class="metric main-metric"><span>Строк изделий</span><strong id="f-count">—</strong><small id="family-counts">Драм и Фри</small></article>
+<article class="metric"><span>Уникальных путей классификаторов</span><strong id="f-paths">—</strong><small>четыре уровня 1С</small></article>
+<article class="metric"><span>Одна ткань, ровно 1 м</span><strong id="f-one">—</strong><small>требуется проверка значения</small></article>
+<article class="metric"><span>Ткань не найдена</span><strong id="f-missing">—</strong><small>после исключения технических тканей</small></article>
+</section>
+<div class="scope-note"><b>Это обследование спецификаций.</b> Нормативы 1 м сохранены. Несколько тканей не суммируем; основной материал ещё нужно подтвердить. Эти изделия не участвуют в обучении или статистике прогнозов. Квадро исключён.</div>
+<section class="filter-panel" aria-label="Фильтры"><div class="filters">
+<label>Линейка<select id="family"><option value="">Драм и Фри</option><option>Драм</option><option>Фри</option></select></label>
+<label>Конфигурация<select id="comfort"><option value="">Все конфигурации</option></select></label>
+<label>Расход ткани<select id="status"><option value="">Все строки</option><option value="one">Одна ткань — 1 м</option><option value="other">Одна ткань — не 1 м</option><option value="multiple">Несколько тканей</option><option value="missing">Ткань не найдена</option><option value="basis">Нужно проверить базу расчёта</option></select></label>
+<label class="search">Поиск<input id="query" type="search" placeholder="Изделие, классификатор, ткань, заказ"></label>
+</div><div class="filter-bottom"><span id="selection-caption">Все показатели учитывают выбранные фильтры.</span><button id="clear" class="secondary">Сбросить фильтры</button></div></section>
+<div class="catalog-layout">
+<section class="journal tree-panel"><div class="journal-heading"><div><h2>Дерево классификаторов</h2><p>Уровни 1 → 2 → 3 → 4, как в 1С</p></div></div><div class="tree-tools"><button id="expand" class="secondary">Развернуть</button><button id="collapse" class="secondary">Свернуть</button></div><div id="tree" class="tree" aria-label="Иерархия классификаторов"></div><p class="panel-note">«Не заполнено» — реальный пропуск в 1С. Линейку, определённую по названию, не подставляем в пустой уровень.</p></section>
+<section class="journal paths-panel"><div class="journal-heading"><div><h2>Уникальные классификаторы</h2><p id="paths-caption">Те же пути, в виде таблицы</p></div><button id="paths-csv" class="secondary" disabled>Скачать CSV</button></div><div class="table-scroll"><table><thead><tr><th>Уровень 1</th><th>Уровень 2</th><th>Уровень 3</th><th>Уровень 4</th><th class="num">Строк</th><th class="num">1 м</th><th class="num">Без ткани</th></tr></thead><tbody id="paths"></tbody></table></div><p class="panel-note">Нажмите на количество строк, чтобы открыть соответствующие изделия ниже.</p></section>
+</div>
+<section class="journal attributes-panel"><div class="journal-heading"><div><h2>Значения признаков</h2><p>Уникальные значения списком; число справа — количество строк изделий</p></div></div><div id="attributes" class="attribute-grid"></div></section>
+<section class="journal products-panel"><div class="journal-heading"><div><h2>Изделия и строки ткани</h2><p id="products-caption"></p></div><button id="products-csv" class="secondary" disabled>Скачать CSV</button></div>
+<div class="table-scroll"><table><thead><tr><th>Заказ / изделие</th><th>Линейка / конфигурация</th><th>Размеры из 1С</th><th>Ткань и норматив</th><th>Проверка</th></tr></thead><tbody id="products"></tbody></table></div><div class="pagination"><span id="page-info"></span><div><button id="prev" class="secondary">Назад</button><button id="next" class="secondary">Далее</button></div></div></section>
+<footer><p>Число строк изделий не равно числу уникальных конструкций или количеству произведённых штук. На странице показаны текущие спецификации, а не фактические списания ткани.</p><p>Норматив относится к одному изделию только при подтверждённой базе расчёта. Незаполненные размеры и несколько тканей требуют отдельной проверки.</p></footer>
+</main><dialog id="product-dialog"><div class="dialog-heading"><h2>Данные изделия из 1С</h2><button id="close-dialog" class="close">Закрыть</button></div><div id="product-detail"></div></dialog></body></html>
