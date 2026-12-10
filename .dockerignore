@@ -1,0 +1,16 @@
+**
+!Dockerfile
+!requirements-production.txt
+!monitor/
+!monitor/**
+!scripts/
+!scripts/**
+!deploy/
+!deploy/**
+monitor/runtime/
+**/__pycache__/
+**/*.pyc
+**/*.log
+**/.env*
+**/*.key
+**/*.pem

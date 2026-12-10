@@ -1,0 +1,57 @@
+GLIVER deployment
+
+Repository: Ainovator/ml_gliver
+Production branch: codex/portable-dashboard
+Host: 200.169.182.42
+Directory: /opt/gliver
+
+Services: app (FastAPI/Uvicorn), worker (PostgreSQL job queue), db (PostgreSQL 17), proxy (Caddy).
+The app and worker run as UID 10001, with read-only image filesystems and memory limits.
+Only the proxy publishes ports. PostgreSQL is accessible inside the Compose network.
+Application database role gliver is not a superuser and cannot create roles or databases.
+
+Persistent data:
+  Docker volume gliver_postgres_data: database.
+  /opt/gliver/data: source exports, drawing evidence and generated reports.
+  /opt/gliver/outputs: trained model artifacts and reports.
+  /opt/gliver/secrets: credentials; never in Git, an image, or workflow logs.
+  /opt/gliver/Caddyfile: host-managed proxy configuration; deploy does not overwrite domains.
+
+Release:
+  A push to the production branch runs tests, builds an image and publishes it to GHCR.
+  GitHub environment production holds only the restricted deployment SSH key and host pin.
+  The CI SSH key has a forced command and cannot open a shell or forwarding session.
+  The server accepts a commit SHA, checks the image revision, applies additive migrations,
+  starts containers, checks their health and restores the previous image if health fails.
+  Database migrations must remain backward compatible with the previous image.
+  No database rollback is automatic. Destructive migrations need a separate migration plan.
+
+Operations on the server:
+  cd /opt/gliver
+  docker compose ps
+  docker compose logs --tail 100 app worker
+  curl --fail http://127.0.0.1:8080/health
+
+Temporary access before DNS is connected:
+  ssh -N -L 8766:127.0.0.1:8080 root@200.169.182.42
+  Open http://127.0.0.1:8766 with the separately delivered admin credentials.
+
+Jobs:
+  Existing import and price buttons enqueue durable jobs and poll /api/jobs/{id}.
+  Authenticated POST /api/production-refresh accepts {start: YYYY-MM-DD, end: YYYY-MM-DD};
+  the end is inclusive. It exports, verifies and publishes a new production-time report.
+  Requests require the X-Fabric-Token returned by /api/state.
+  Jobs run one at a time; a worker restart marks interrupted jobs failed for explicit retry.
+  Raw exports are retained. Active report versions and their SHA256 are kept in PostgreSQL.
+  Model training is intentionally performed outside this small production server.
+
+Bootstrap:
+  Private files are transferred separately from Git.
+  deploy/migrate.py --sqlite /app/data/bootstrap/checks.sqlite3 imports SQLite once in a
+  transaction and compares every imported row. Later releases run migrations without reimport.
+
+Backups:
+  Deferred at the owner's request. No backup timer is enabled and no external backup is active.
+  The initial SQLite copy and source files do not constitute an operating backup policy.
+
+Existing ducklike containers and volumes remain stopped and retained.

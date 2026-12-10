@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Графики расхода ткани</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/foam.css"><link rel="stylesheet" href="/charts.css"><script src="/charts.js" defer></script></head>
+<body>
+<header class="topbar"><div class="brand"><span class="brand-icon">F</span><span>Француз</span></div></header>
+<main>
+<nav class="site-nav" aria-label="Разделы сайта"><a href="/">Прогноз и проверки</a><a href="/charts" aria-current="page">Графики</a><a href="/drawings">Чертежи · прямые</a><a href="/verified-drawings">Проверенные чертежи</a><a href="/production-time">Резка и склейка</a><a href="/production-payroll" target="_blank" rel="noopener">Зарплата ↗</a></nav>
+<section class="intro"><div><div class="eyebrow">РАЗМЕРЫ И РАСХОД</div><h1>Расход ткани по длине дивана</h1><p>Уникальные сочетания длины и расхода — на точечном графике. Количество изделий — на отдельной гистограмме ниже.</p></div></section>
+<section class="chart-panel" aria-label="Точечный график">
+<div class="chart-controls">
+<label>Расход<select id="series"><option value="norm">Норматив из спецификации</option><option value="prediction">Прогноз Ridge</option><option value="both">Норматив и прогноз Ridge</option></select></label>
+<label>Комфортность<select id="chart-comfort"><option value="">Все уровни</option><option>Комфорт</option><option>Премиум</option></select></label>
+<label>Семейство ткани<select id="chart-family"><option value="">Все ткани</option></select></label>
+<label>Шаг сетки по длине, мм<input id="grid-step" type="number" min="1" max="10000" step="1" value="100" required aria-describedby="grid-hint"></label>
+<label>Шаг по расходу, пог. м<input id="grid-consumption" type="number" min="0.01" max="100" step="0.01" value="0.5" required aria-describedby="grid-hint"></label>
+<label>Шаг по количеству, шт.<input id="grid-count" type="number" min="1" max="10000" step="1" value="10" required aria-describedby="grid-hint"></label>
+<button id="reset-chart" class="secondary">Сбросить</button>
+</div>
+<p id="grid-hint" class="chart-note">Размер подписан на каждом делении: шаг 10 мм даст 1600, 1610, 1620… При мелкой сетке прокручивайте график по горизонтали. По вертикали шаг расхода и количества задаётся отдельно; подписи показаны реже для читаемости.</p>
+<h2 class="plot-title">Разнообразие случаев</h2>
+<div class="chart-heading"><p id="chart-count" role="status">Загрузка данных…</p><div id="chart-legend" class="chart-legend"></div></div>
+<p id="chart-error" role="alert" hidden></p>
+<div class="chart-scroll"><svg id="scatter" viewBox="0 0 960 520" role="group" aria-label="Длина дивана по горизонтали, расход ткани по вертикали"></svg></div>
+<p id="trend-summary" class="chart-note" aria-live="polite"></p>
+<div id="point-details" class="point-details" aria-live="polite">Наведите на точку или нажмите на неё, чтобы увидеть параметры.</div>
+<p class="chart-note">Одна точка — одно уникальное сочетание длины и расхода для выбранной серии. Повторы объединены, размер точек одинаковый. Длина соответствует полю «Ширина»; норматив — расход по спецификации, не фактическое списание.</p>
+</section>
+<section class="chart-panel" aria-labelledby="histogram-title">
+<h2 id="histogram-title">Количество изделий по длине</h2>
+<p class="chart-note">Для каждой длины — отдельные столбцы «Комфорт» и «Премиум» рядом. Фильтры комфортности и ткани применяются к обоим графикам.</p>
+<p id="histogram-count" class="histogram-count" role="status">Загрузка данных…</p>
+<div id="comfort-legend" class="chart-legend" aria-label="Цвета комфортности"></div>
+<div class="chart-scroll"><svg id="histogram" viewBox="0 0 960 470" role="group" aria-label="Количество изделий для каждой длины дивана"></svg></div>
+<div id="histogram-details" class="point-details" aria-live="polite">Наведите на столбец или нажмите на него, чтобы увидеть количество.</div>
+</section>
+<section class="chart-panel" aria-labelledby="fabric-title">
+<h2 id="fabric-title">Частотность тканей</h2>
+<p class="chart-note">Для каждой ткани — две отдельные полосы: «Комфорт» и «Премиум». Сортировка по суммарному количеству изделий; учитываются фильтры сверху.</p>
+<div class="chart-controls fabric-controls">
+<label>Группировка<select id="fabric-group"><option value="family">По семействам тканей</option><option value="fabric">По наименованиям тканей</option></select></label>
+<label>Показать<select id="fabric-limit"><option value="15">15 самых частых</option><option value="30">30 самых частых</option><option value="all">Все ткани</option></select></label>
+</div>
+<p id="fabric-count" class="histogram-count" role="status">Загрузка данных…</p>
+<div class="chart-legend"><span class="legend-item"><span class="legend-dot legend-comfort"></span>Комфорт</span><span class="legend-item"><span class="legend-dot legend-premium"></span>Премиум</span></div>
+<div class="chart-scroll"><svg id="fabric-histogram" role="group" aria-label="Количество изделий по тканям"></svg></div>
+<div id="fabric-details" class="point-details" aria-live="polite">Наведите на столбец или нажмите на него, чтобы увидеть ткань и количество.</div>
+</section>
+</main>
+</body></html>

@@ -1,0 +1,53 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Французы — параметры и ткань</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ef;color:#242b33;font:15px/1.5 system-ui,sans-serif}main{padding:30px;max-width:1800px;margin:auto}h1{font-size:30px;margin:0}p{max-width:1100px;color:#59616b}button,select,input{font:inherit;border:1px solid #d5d7da;border-radius:8px;padding:9px 12px;background:white;color:inherit}button{cursor:pointer}button.active{background:#243845;color:white}.cards,.filters,nav{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}.card{background:white;border-radius:12px;padding:16px 22px;min-width:170px}.card b{display:block;font-size:26px}.card span{color:#59616b}.filters{align-items:center}.filters input[type=search]{min-width:320px;flex:1}.table-wrap{overflow:auto;background:white;border-radius:12px}table{border-collapse:collapse;width:100%;font-size:14px}th{text-align:left;background:#e9ecee;white-space:nowrap}td,th{padding:12px;vertical-align:top;border-bottom:1px solid #e6e8eb}td.size{color:#b95405;white-space:nowrap;font-weight:650}small{display:block;color:#69737d}.num{font-variant-numeric:tabular-nums;white-space:nowrap}.muted{color:#7a838b}.tag{display:inline-block;background:#fff0d4;color:#785315;border-radius:5px;padding:2px 6px;font-size:12px;margin:3px 4px 0 0}.detail td{background:#faf9f5}.detail pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:900px;font:13px/1.5 system-ui}.detail{display:none}.detail.open{display:table-row}a{color:#1c637f}.pager{display:flex;align-items:center;gap:15px;margin-top:18px}#count{margin-left:auto}label{white-space:nowrap}#notes{border-left:3px solid #d8872e;padding-left:14px}details{max-width:1100px}summary{cursor:pointer}
+</style>
+<main><h1>Французы · параметры и ткань</h1>
+<p>Реестр по чертежам из папки «ПРОИЗВОДСТВО ГЛИВЕР / Татьяна». Размеры в миллиметрах, ткань в погонных метрах. Данные 1С и прогнозы модели не использованы.</p>
+<div id="cards" class="cards"></div>
+<div id="notes"><b>Как читать расход</b><p>«Подпись расхода» — значение, записанное в чертеже. «По полотнам» — сумма длин подписанных полотен, условно по одному экземпляру каждого. Это ещё не подтверждённое списание ткани на изделие. Варианты раскроя, основа, компаньон и технические материалы показаны отдельно. Их нельзя складывать без проверки состава комплекта.</p>
+<details><summary>О полноте и точности</summary><p>Единицы размеров определены по подписям: небольшие значения трактуются как сантиметры, крупные — как миллиметры; смешанный масштаб оставлен без пересчёта. Порядок первых двух размеров условный: ширина × глубина. Неподписанные габариты, высота, ткань и комфортность не додуманы. Признак «угловой» основан на подписи и папке. Одинаковые извлечённые сведения объединены для просмотра с сохранением всех ссылок; отличающиеся редакции остаются отдельными. Строки не означают число уникальных моделей. Непривязанные подписи расхода вынесены на отдельную вкладку. Геометрические размерные линии сохранены в базе свидетельств, но не приняты автоматически за габариты или длину полотна.</p></details></div>
+<nav><button data-tab="records" class="active">Изделия и параметры</button><button data-tab="unassigned">Непривязанные подписи</button><button data-tab="files">Проверка чтения файлов</button></nav>
+<div class="filters"><input id="search" type="search" placeholder="Название, размер, папка или текст подписи"><select id="shape"><option value="">Любая конструкция</option></select><select id="usage"><option value="">С расходом и без</option><option value="yes">Есть погонаж</option><option value="no">Погонаж не установлен</option></select><label><input id="components" type="checkbox"> Детали</label><label><input id="backups" type="checkbox"> Архивные редакции</label><label><input id="filename" type="checkbox"> Только имя файла тоже</label><span id="count"></span></div>
+<div class="table-wrap"><table id="table"></table></div><div class="pager"><button id="prev">← Назад</button><span id="page"></span><button id="next">Далее →</button></div>
+</main><script>
+const DATA=__DATA__;
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>v==null?'—':Number(v).toLocaleString('ru-RU',{maximumFractionDigits:3});
+const src=s=>'<a target="_blank" rel="noopener" href="https://disk.yandex.ru/client/disk/'+encodeURIComponent(s.source_path.replace(/^disk:\//,''))+'">'+esc(s.source_name)+'</a><small>'+esc(s.source_path)+'</small>';
+let tab='records',page=0;const limit=100;
+$('#cards').innerHTML=[['Файлов прочитано',DATA.stats.parsed??0],['Строк со сведениями',DATA.stats.display_records],['Строк с погонажем',DATA.stats.with_usage],['Подписи без привязки',DATA.stats.unassigned_annotations]].map(([label,v])=>'<div class="card"><b>'+num(v)+'</b><span>'+label+'</span></div>').join('');
+[...new Set(DATA.records.map(r=>r.construction_type))].sort().forEach(x=>{let o=document.createElement('option');o.value=x;o.textContent=x;$('#shape').append(o)});
+function render(){
+let q=$('#search').value.toLowerCase(),rows=DATA[tab].filter(r=>{
+ if(!$('#backups').checked&&r.is_backup)return false;
+ if(tab==='records'){
+  if(!$('#components').checked&&r.category==='деталь')return false;
+  if(!$('#filename').checked&&r.evidence_type==='filename')return false;
+  if($('#shape').value&&r.construction_type!==$('#shape').value)return false;
+  let has=r.declared_usage_m!=null||r.panel_total_m!=null;
+  if($('#usage').value==='yes'&&!has||$('#usage').value==='no'&&has)return false;
+ }
+ return !q||JSON.stringify(r).toLowerCase().includes(q);
+});
+page=Math.min(page,Math.max(0,Math.ceil(rows.length/limit)-1));let shown=rows.slice(page*limit,(page+1)*limit);
+$('#count').textContent='Найдено: '+num(rows.length);$('#page').textContent=(page+1)+' / '+Math.max(1,Math.ceil(rows.length/limit));$('#prev').disabled=!page;$('#next').disabled=(page+1)*limit>=rows.length;
+if(tab==='records'){
+ $('#table').innerHTML='<thead><tr><th>Изделие / параметры</th><th>Размеры, мм</th><th>Конструкция</th><th>Материал / вариант</th><th>Подпись расхода, м</th><th>По полотнам, м</th><th>Основание</th></tr></thead><tbody>'+shown.map((r,i)=>{
+ const sizes=[r.width_mm,r.depth_mm,r.height_mm].map(num).join(' × ');
+ return '<tr><td><b>'+esc(r.label)+'</b><small>'+esc(r.seats?r.seats+' мест(а)':'Местность не определена')+(r.comfort?' · '+esc(r.comfort):'')+'</small>'+(r.is_backup?'<span class="tag">Архивная редакция</span>':'')+'</td><td class="size">'+sizes+'<small>'+esc(r.raw_size.length?'Подпись: '+r.raw_size.join(' × '):'Габариты не найдены')+'</small></td><td>'+esc(r.construction_type)+(r.side?'<small>'+esc(r.side)+'</small>':'')+'</td><td>'+esc([r.material,r.material_role,r.variant?'Вариант '+r.variant:null,r.stage,r.fabric].filter(Boolean).join(' · '))+'</td><td class="num">'+num(r.declared_usage_m)+'</td><td class="num">'+num(r.panel_total_m)+'<small>'+(r.panel_count?'Полотен: '+r.panel_count:'')+(r.fabric_widths_mm.length?' · ширина '+r.fabric_widths_mm.join(' / ')+' мм':'')+'</small></td><td><button data-detail="'+i+'">Подписи и источник</button><small>'+esc(r.notes)+'</small></td></tr><tr class="detail" id="d'+i+'"><td colspan="7"><b>Размеры и конструкция</b><p>'+esc(r.dimensions_basis)+' '+esc(r.construction_basis)+'</p><b>Подписи в чертеже</b>'+r.evidence.map(e=>'<pre>'+esc(e.raw_text)+'</pre><small>Объект '+esc(e.handle??'—')+(e.association?' · '+esc(e.association):'')+'</small>').join('')+'<b>Источники</b>'+r.sources.map(src).join('<br>')+'</td></tr>';
+ }).join('')+'</tbody>';
+}else if(tab==='unassigned'){
+ $('#table').innerHTML='<thead><tr><th>Подпись</th><th>Расход в подписи, м</th><th>Полотна</th><th>Источник</th></tr></thead><tbody>'+shown.map(r=>'<tr><td>'+esc(r.raw_text).replace(/\n/g,'<br>')+'<small>Объект '+esc(r.handle)+'</small></td><td>'+r.explicit_usage_m.map(num).join(' / ')+'</td><td>'+r.panels.map(p=>esc(p.raw_size.join(' × '))+' → '+num(p.length_m)+' м').join('<br>')+'</td><td>'+src(r)+'</td></tr>').join('')+'</tbody>';
+}else{
+ const names={parsed:'Текст и размеры извлечены',parsed_with_warnings:'Прочитан с предупреждениями',unsupported:'Содержимое не прочитано; сохранены имя и папка',error:'Ошибка чтения',not_extracted:'Не обработан'};
+ $('#table').innerHTML='<thead><tr><th>Файл</th><th>Результат чтения</th><th>Размерных объектов</th></tr></thead><tbody>'+shown.map(r=>'<tr><td>'+src(r)+'</td><td>'+esc(names[r.extraction_status]||r.extraction_status)+'</td><td>'+num(r.dimension_count)+'</td></tr>').join('')+'</tbody>';
+}
+if(!shown.length)$('#table').innerHTML='<tr><td>Нет строк по выбранным условиям. Измените фильтры.</td></tr>';
+document.querySelectorAll('[data-detail]').forEach(b=>b.onclick=()=>$('#d'+b.dataset.detail).classList.toggle('open'));
+}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;page=0;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));render()});
+document.querySelectorAll('.filters input,.filters select').forEach(x=>x.addEventListener('input',()=>{page=0;render()}));
+$('#prev').onclick=()=>{page--;render()};$('#next').onclick=()=>{page++;render()};render();
+</script></html>

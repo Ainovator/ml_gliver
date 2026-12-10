@@ -1,0 +1,61 @@
+name: Test and deploy GLIVER
+on:
+  push:
+    branches: [codex/portable-dashboard]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: gliver-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Check Python and domain rules
+        run: |
+          python -m compileall -q monitor scripts deploy
+          python deploy/test_infrastructure.py
+          python -m unittest discover -s monitor -p 'test_drawing*.py'
+          python scripts/test_production_time.py
+  deploy:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/codex/portable-dashboard'
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Build and publish immutable release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker build --label "org.opencontainers.image.revision=$GITHUB_SHA" --tag "ghcr.io/ainovator/ml_gliver:$GITHUB_SHA" .
+          docker push "ghcr.io/ainovator/ml_gliver:$GITHUB_SHA"
+      - name: Deploy and check health
+        env:
+          DEPLOY_HOST: ${{ secrets.GLIVER_DEPLOY_HOST }}
+          DEPLOY_KEY: ${{ secrets.GLIVER_SSH_PRIVATE_KEY }}
+          KNOWN_HOSTS: ${{ secrets.GLIVER_SSH_KNOWN_HOSTS }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/gliver
+          chmod 600 ~/.ssh/gliver
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          python -c 'import json,os; print(json.dumps({"user":os.environ["GITHUB_ACTOR"],"token":os.environ["GH_TOKEN"]}))' |
+            ssh -i ~/.ssh/gliver -o BatchMode=yes -o StrictHostKeyChecking=yes "root@$DEPLOY_HOST" "deploy $GITHUB_SHA"
+      - name: Remove transient credentials
+        if: always()
+        run: |
+          rm -f ~/.ssh/gliver
+          docker logout ghcr.io || true

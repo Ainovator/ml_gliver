@@ -1,0 +1,11 @@
+.chart-panel{margin-top:26px;padding:24px;background:white;border:1px solid var(--border);border-radius:13px}
+.chart-controls{display:flex;align-items:end;gap:16px;flex-wrap:wrap}.chart-controls label{flex:1;min-width:170px}.chart-controls label:first-child{flex:1.4}.chart-controls button{white-space:nowrap}
+.chart-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:24px 0 8px}.chart-heading p{font-size:14px}.chart-legend{display:flex;gap:18px;font-size:14px;color:#42546b}.legend-item{display:flex;align-items:center;gap:7px}.legend-dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.chart-scroll{overflow-x:auto}#scatter,#histogram{display:block;width:100%;min-width:0;max-height:650px;font-family:inherit}.grid-line{stroke:#e6ecf3;stroke-width:1}.axis-text{fill:#66768b;font-size:13px}.axis-title{fill:#33465e;font-size:15px;font-weight:600}.data-point{cursor:pointer;stroke:white;stroke-width:1.2;fill-opacity:.66}.data-point:hover,.data-point:focus{fill-opacity:1;stroke:#142235;stroke-width:2;outline:none}
+.point-details{margin-top:14px;padding:14px 16px;background:#fff6ed;border:1px solid #f4dfca;border-radius:9px;color:#a3480a;min-height:54px;font-size:14px;line-height:1.6;overflow-wrap:anywhere}.chart-note{margin-top:14px;font-size:13px;max-width:900px}#chart-error{color:#a53624;margin-top:16px}
+@media(max-width:700px){.chart-panel{padding:16px}.chart-controls{gap:12px}.chart-controls label{min-width:100%;}.chart-controls button{width:100%}.chart-heading{margin-top:20px}.chart-scroll{margin:0 -8px}.chart-note{font-size:12px}}
+
+.plot-title{margin-top:28px}.histogram-count{margin:18px 0 8px;font-size:14px}.histogram-bar{cursor:pointer;fill-opacity:.82}.histogram-bar:hover,.histogram-bar:focus{fill-opacity:1;stroke:#142235;stroke-width:2;outline:none}
+.fabric-controls{margin-top:18px}#fabric-histogram{display:block;width:100%;font-family:inherit;margin-top:12px}
+.legend-comfort{background:#255ae8}.legend-premium{background:#df730d}
+.regression-line{stroke-width:2.5;stroke-dasharray:9 5;fill:none;pointer-events:none}.legend-line{display:inline-block;width:25px;border-top:2px dashed #42546b}

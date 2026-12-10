@@ -39,3 +39,8 @@ outputs/residual_boost_training/*
 !outputs/residual_boost_training/correction.cbm
 !outputs/residual_boost_training/selection.json
 !outputs/residual_boost_training/experiment.json
+
+# Private training inputs and deployment access files
+/split_lock.json
+/test.csv
+/deploy/*.env

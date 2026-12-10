@@ -1,0 +1,105 @@
+name: gliver
+x-app: &application
+  image: ${GLIVER_IMAGE:-gliver:bootstrap}
+  restart: unless-stopped
+  init: true
+  read_only: true
+  security_opt: [no-new-privileges:true]
+  cap_drop: [ALL]
+  tmpfs: [/tmp:size=96m,mode=1777]
+  environment:
+    DATABASE_URL_FILE: /run/secrets/database_url
+    ADMIN_USERNAME: admin
+    ADMIN_PASSWORD_HASH_FILE: /run/secrets/admin_password_hash
+    ONEC_MCP_USERNAME_FILE: /run/secrets/onec_username
+    ONEC_MCP_PASSWORD_FILE: /run/secrets/onec_password
+  secrets: [database_url, admin_password_hash, onec_username, onec_password]
+  networks: [backend]
+  logging:
+    driver: json-file
+    options: {max-size: 10m, max-file: '3'}
+services:
+  db:
+    image: ${POSTGRES_IMAGE:-postgres:17-alpine}
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: gliver
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets: [postgres_password, database_password]
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - /opt/gliver/init-db.sh:/docker-entrypoint-initdb.d/10-gliver.sh:ro
+    networks: [backend]
+    mem_limit: 300m
+    cpus: 0.5
+    shm_size: 128m
+    command: [postgres, -c, shared_buffers=64MB, -c, max_connections=30, -c, work_mem=2MB]
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U postgres -d gliver]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: '3'}
+  app:
+    <<: *application
+    mem_limit: 640m
+    cpus: 1
+    depends_on:
+      db: {condition: service_healthy}
+    volumes:
+      - /opt/gliver/data:/app/data:ro
+      - /opt/gliver/outputs:/app/outputs:ro
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=5)"]
+      interval: 15s
+      timeout: 8s
+      retries: 8
+      start_period: 30s
+  worker:
+    <<: *application
+    mem_limit: 384m
+    cpus: 0.75
+    stop_grace_period: 90s
+    command: [python, monitor/worker.py]
+    depends_on:
+      db: {condition: service_healthy}
+    volumes:
+      - /opt/gliver/data:/app/data
+      - /opt/gliver/outputs:/app/outputs
+    healthcheck:
+      test: [CMD, python, -c, "import sys; sys.path.insert(0,'monitor'); from database import connection; c=connection(); db=c.__enter__(); assert db.execute(\"SELECT 1 FROM service_heartbeats WHERE name='worker' AND observed_at>now()-interval '30 seconds' UNION ALL SELECT 1 FROM jobs WHERE status='running' AND started_at>now()-interval '2 hours'\").fetchone()"]
+      interval: 30s
+      timeout: 8s
+      retries: 3
+  proxy:
+    image: ${CADDY_IMAGE:-caddy:2-alpine}
+    restart: unless-stopped
+    mem_limit: 80m
+    cpus: 0.25
+    ports: ['127.0.0.1:8080:8080', '80:80', '443:443', '443:443/udp']
+    volumes:
+      - /opt/gliver/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks: [backend]
+    depends_on:
+      app: {condition: service_healthy}
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: '3'}
+volumes:
+  postgres_data:
+  caddy_data:
+  caddy_config:
+networks:
+  backend:
+secrets:
+  postgres_password: {file: /opt/gliver/secrets/postgres_password}
+  database_password: {file: /opt/gliver/secrets/database_password}
+  database_url: {file: /opt/gliver/secrets/database_url}
+  admin_password_hash: {file: /opt/gliver/secrets/admin_password_hash}
+  onec_username: {file: /opt/gliver/secrets/onec_username}
+  onec_password: {file: /opt/gliver/secrets/onec_password}

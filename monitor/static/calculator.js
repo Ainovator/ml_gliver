@@ -31,7 +31,7 @@ $('predict-form').addEventListener('submit', async event => {
     if (JSON.stringify(calculatorInput()) !== JSON.stringify(data)) return;
     const cards = result.predictions.map(p => `<article class="prediction-card ${p.name === 'CatBoost' ? 'experimental' : ''}"><h3>${esc(p.name)}</h3><strong>${fmt(p.value, 2)}</strong><span class="unit">пог. м</span><p>${p.name === 'Ridge' ? 'Модель текущей статистики' : 'Экспериментальная модель бустинга'}</p></article>`).join('');
     const warnings = result.warnings.length ? `<div class="prediction-warnings"><b>Для этих параметров прогноз менее надёжен</b><ul>${result.warnings.map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>` : '';
-    $('predict-result').innerHTML = `<div class="prediction-cards">${cards}</div><p class="prediction-context">${esc(data.width)} × ${esc(data.depth)} × ${esc(data.height)} мм · ${esc(data.comfort)} · ${esc(data.family)}<br>Разница моделей: ${fmt(result.difference, 3)} пог. м. Это расхождение прогнозов, а не оценка ошибки: норматив для этого расчёта не задан.</p>${warnings}`;
+    $('predict-result').innerHTML = `<div class="prediction-cards">${cards}</div><p class="prediction-context">${esc(data.width)} × ${esc(data.depth)} × ${esc(data.height)} мм · ${esc(data.comfort)} · ${esc(data.family)}</p>${warnings}`;
     $('predict-result').hidden = false;
   } catch (error) {
     $('predict-message').textContent = error.message;

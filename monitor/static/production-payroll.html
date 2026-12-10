@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Зарплата — производство</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/foam.css"><link rel="stylesheet" href="/charts.css"><link rel="stylesheet" href="/production-time.css"><script src="/production-payroll.js" defer></script></head>
+<body><header class="topbar"><div class="brand"><span class="brand-icon">F</span><span>Производство</span></div></header><main>
+<nav class="site-nav" aria-label="Разделы сайта"><a href="/">Прогноз и проверки</a><a href="/charts">Графики</a><a href="/drawings">Чертежи · прямые</a><a href="/verified-drawings">Проверенные чертежи</a><a href="/production-time">Резка и склейка</a><a href="/production-payroll" aria-current="page">Зарплата</a></nav>
+<section class="intro"><div><h1>Зарплата резки и склейки</h1><p>2025 · все изделия</p></div></section>
+<p id="load-error" role="alert" hidden></p>
+<label class="time-checkbox"><input id="exclude-no-times" type="checkbox"> Исключить изделия без резки и склейки</label>
+<section class="chart-panel payroll-panel">
+<div class="time-heading"><h2>Расчётная зарплата · 2025</h2><label class="payroll-rate">₽ / мин<input id="payroll-rate" type="number" min="0" step="0.1" value="7.6"></label></div>
+<p class="time-caption">Все изделия · по месяцу выпуска · только учтённое время</p>
+<div class="time-metrics payroll-averages"><article><span>Средняя зарплата резки за месяц</span><strong id="payroll-cut-average">—</strong></article><article><span>Средняя зарплата склейки за месяц</span><strong id="payroll-glue-average">—</strong></article></div>
+<div class="time-metrics"><article><span>Резка за год</span><strong id="payroll-cut">—</strong></article><article><span>Склейка за год</span><strong id="payroll-glue">—</strong></article><article><span>Всего за год</span><strong id="payroll-total">—</strong></article></div>
+<div class="time-legend payroll-legend"><span class="cut-key">● Резка</span><span class="glue-key">● Склейка</span></div>
+<div class="chart-scroll"><svg id="payroll-chart" role="img" aria-label="Расчётная зарплата резки и склейки по месяцам 2025 года"></svg></div>
+<div class="table-scroll"><table id="payroll-table"><thead><tr><th>Месяц</th><th>Изготовлено, шт.</th><th>Резка, мин</th><th>Зарплата резки, ₽</th><th>Склейка, мин</th><th>Зарплата склейки, ₽</th><th>Всего, ₽</th></tr></thead><tbody id="payroll-months"></tbody></table></div>
+</section>
+</main></body></html>

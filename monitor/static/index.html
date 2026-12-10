@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Проверка расхода ткани</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/calculator.css"><link rel="stylesheet" href="/foam.css"><script src="/app.js" defer></script><script src="/calculator.js" defer></script></head>
 <body>
-<header class="topbar"><div class="brand"><span class="brand-icon">F</span><span>Француз<span class="brand-sub">ПРОВЕРКА МОДЕЛИ</span></span></div><div class="top-actions"><span id="connection" class="connection">Загрузка…</span><button id="connect" class="quiet">Подключение 1С</button></div></header>
+<header class="topbar"><div class="brand"><span class="brand-icon">F</span><span>Француз</span></div><div class="top-actions"><span id="connection" class="connection">Загрузка…</span><button id="connect" class="quiet">Подключение 1С</button></div></header>
 <main>
-<nav class="site-nav" aria-label="Разделы сайта"><a href="/" aria-current="page">Прогноз и проверки</a><a href="/foam">Драм и Фри: классификаторы</a></nav>
+<nav class="site-nav" aria-label="Разделы сайта"><a href="/" aria-current="page">Прогноз и проверки</a><a href="/charts">Графики</a><a href="/drawings">Чертежи · прямые</a><a href="/verified-drawings">Проверенные чертежи</a><a href="/production-time">Резка и склейка</a><a href="/production-payroll" target="_blank" rel="noopener">Зарплата ↗</a></nav>
 <section class="intro"><div><div class="eyebrow">ПРЯМЫЕ ДИВАНЫ · КОМФОРТ И ПРЕМИУМ</div><h1>Проверка расхода ткани</h1><p>Закрытые изделия: прогноз модели и норматив из спецификации.</p></div><button id="import" class="primary">Загрузить из 1С</button></section>
 <section class="calculator" aria-labelledby="calculator-title">
 <div class="calculator-heading"><div><h2 id="calculator-title">Попробовать прогноз</h2><p>Француз / ДеФранс · прямой диван · расход основной обивки на одно изделие</p></div><span class="pill">Ridge и CatBoost</span></div>
@@ -19,9 +19,7 @@
 </form>
 <div id="predict-message" class="calculator-message" role="status" hidden></div>
 <div id="predict-result" class="prediction-output" aria-live="polite" hidden></div>
-<p class="calculator-note">Оценка норматива обивки, без технических тканей и дополнительного запаса. Цвет ткани и количество мест текущие модели отдельно не учитывают.</p>
 </section>
-<div class="context"><span class="pill">Проверка закрытых изделий</span><span id="model-name">Ridge</span><span>Расчёт на одно изделие</span><span id="updated"></span></div>
 <section class="metrics" aria-label="Показатели проверки">
 <article class="metric main-metric"><span>Количество проверок</span><strong id="k-count">—</strong><small>уникальных строк изделий</small></article>
 <article class="metric"><span>Средняя ошибка</span><strong id="k-mae">—</strong><small>погонных метров</small></article>
