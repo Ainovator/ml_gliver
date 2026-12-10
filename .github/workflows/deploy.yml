@@ -39,8 +39,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           printf '%s' "$GH_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
-          docker build --label "org.opencontainers.image.revision=$GITHUB_SHA" --tag "ghcr.io/ainovator/ml_gliver:$GITHUB_SHA" .
-          docker push "ghcr.io/ainovator/ml_gliver:$GITHUB_SHA"
+          docker build --label "org.opencontainers.image.source=https://github.com/Ainovator/ml_gliver" --label "org.opencontainers.image.revision=$GITHUB_SHA" --tag "ghcr.io/ainovator/gliver-dashboard:$GITHUB_SHA" .
+          docker push "ghcr.io/ainovator/gliver-dashboard:$GITHUB_SHA"
       - name: Deploy and check health
         env:
           DEPLOY_HOST: ${{ secrets.GLIVER_DEPLOY_HOST }}

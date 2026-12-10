@@ -7,7 +7,7 @@ read -r action revision extra <<< "${SSH_ORIGINAL_COMMAND:-}"
 exec 9>/run/lock/gliver-deploy.lock
 flock -w 120 9
 root=/opt/gliver
-image="ghcr.io/ainovator/ml_gliver:$revision"
+image="ghcr.io/ainovator/gliver-dashboard:$revision"
 work=$(mktemp -d /run/gliver-deploy.XXXXXX)
 trap 'rm -rf -- "$work"' EXIT
 cat > "$work/auth.json"
