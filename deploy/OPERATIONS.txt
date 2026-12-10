@@ -18,7 +18,7 @@ Persistent data:
   /opt/gliver/Caddyfile: host-managed proxy configuration; deploy does not overwrite domains.
 
 Release:
-  A push to the production branch runs tests, builds an image and publishes it to GHCR.
+  A push to the production branch runs tests, builds an image and transfers it over SSH.
   GitHub environment production holds only the restricted deployment SSH key and host pin.
   The CI SSH key has a forced command and cannot open a shell or forwarding session.
   The server accepts a commit SHA, checks the image revision, applies additive migrations,

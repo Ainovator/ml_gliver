@@ -31,31 +31,24 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: read
-      packages: write
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-      - name: Build and publish immutable release
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build immutable release
         run: |
-          printf '%s' "$GH_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
-          docker build --label "org.opencontainers.image.source=https://github.com/Ainovator/ml_gliver" --label "org.opencontainers.image.revision=$GITHUB_SHA" --tag "ghcr.io/ainovator/gliver-dashboard:$GITHUB_SHA" .
-          docker push "ghcr.io/ainovator/gliver-dashboard:$GITHUB_SHA"
+          docker build --label "org.opencontainers.image.source=https://github.com/Ainovator/ml_gliver" --label "org.opencontainers.image.revision=$GITHUB_SHA" --tag "gliver:$GITHUB_SHA" .
       - name: Deploy and check health
         env:
           DEPLOY_HOST: ${{ secrets.GLIVER_DEPLOY_HOST }}
           DEPLOY_KEY: ${{ secrets.GLIVER_SSH_PRIVATE_KEY }}
           KNOWN_HOSTS: ${{ secrets.GLIVER_SSH_KNOWN_HOSTS }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           install -d -m 700 ~/.ssh
           printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/gliver
           chmod 600 ~/.ssh/gliver
           printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
-          python -c 'import json,os; print(json.dumps({"user":os.environ["GITHUB_ACTOR"],"token":os.environ["GH_TOKEN"]}))' |
+          docker save "gliver:$GITHUB_SHA" | gzip -1 |
             ssh -i ~/.ssh/gliver -o BatchMode=yes -o StrictHostKeyChecking=yes "root@$DEPLOY_HOST" "deploy $GITHUB_SHA"
       - name: Remove transient credentials
         if: always()
         run: |
           rm -f ~/.ssh/gliver
-          docker logout ghcr.io || true

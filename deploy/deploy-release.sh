@@ -7,15 +7,11 @@ read -r action revision extra <<< "${SSH_ORIGINAL_COMMAND:-}"
 exec 9>/run/lock/gliver-deploy.lock
 flock -w 120 9
 root=/opt/gliver
-image="ghcr.io/ainovator/gliver-dashboard:$revision"
+image="gliver:$revision"
 work=$(mktemp -d /run/gliver-deploy.XXXXXX)
 trap 'rm -rf -- "$work"' EXIT
-cat > "$work/auth.json"
-user=$(jq -er .user "$work/auth.json")
-jq -er .token "$work/auth.json" | docker --config "$work/docker" login ghcr.io -u "$user" --password-stdin
-docker --config "$work/docker" pull "$image"
+gzip -d | docker load
 [[ $(docker image inspect -f '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$image") == "$revision" ]]
-docker --config "$work/docker" logout ghcr.io >/dev/null
 release="$root/releases/$revision"
 mkdir -p "$release"
 curl --fail --silent --show-error --location "https://codeload.github.com/Ainovator/ml_gliver/tar.gz/$revision" -o "$work/source.tar.gz"
