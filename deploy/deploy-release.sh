@@ -34,4 +34,10 @@ if ! curl --fail --silent http://127.0.0.1:8080/health; then rollback; exit 1; f
 printf '%s\n' "$previous" > "$root/previous-image"
 printf '%s\n' "$image" > "$root/current-image"
 ln -sfn "$release" "$root/current"
+# Keep the active release, its rollback image and the initial bootstrap only.
+while IFS= read -r candidate; do
+  [[ "$candidate" == "$image" || "$candidate" == "$previous" || "$candidate" == 'gliver:bootstrap' ]] && continue
+  [[ "${candidate#gliver:}" =~ ^[0-9a-f]{40}$ ]] || continue
+  docker image rm "$candidate" || true
+done < <(docker image ls gliver --format '{{.Repository}}:{{.Tag}}')
 echo "Deployed $revision"

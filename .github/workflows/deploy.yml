@@ -37,13 +37,14 @@ jobs:
         run: |
           docker build --label "org.opencontainers.image.source=https://github.com/Ainovator/ml_gliver" --label "org.opencontainers.image.revision=$GITHUB_SHA" --tag "gliver:$GITHUB_SHA" .
       - name: Deploy and check health
+        shell: bash
         env:
           DEPLOY_HOST: ${{ secrets.GLIVER_DEPLOY_HOST }}
           DEPLOY_KEY: ${{ secrets.GLIVER_SSH_PRIVATE_KEY }}
           KNOWN_HOSTS: ${{ secrets.GLIVER_SSH_KNOWN_HOSTS }}
         run: |
           install -d -m 700 ~/.ssh
-          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/gliver
+          printf '%s\n' "$DEPLOY_KEY" | tr -d '\r' > ~/.ssh/gliver
           chmod 600 ~/.ssh/gliver
           printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
           docker save "gliver:$GITHUB_SHA" | gzip -1 |
