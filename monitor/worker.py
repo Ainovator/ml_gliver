@@ -23,6 +23,10 @@ def stop(*args):
 
 
 def execute(kind,payload,identifier):
+    if kind=='system-check':
+        with connection() as con:
+            count=con.execute('SELECT COUNT(*) FROM checks').fetchone()[0]
+        return {'ok':True,'checks':count}
     import server
     if kind=='prices':
         return {'prices':server.refresh_prices()}

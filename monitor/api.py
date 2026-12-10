@@ -111,7 +111,7 @@ async def command(action: str, request: Request):
             return await run_in_threadpool(server.calculate,payload)
         if action=='connect':
             return JSONResponse({'error':'Доступ к 1С управляется секретами на сервере'},409)
-        if action not in ('sync','prices','production-refresh'):
+        if action not in ('sync','prices','production-refresh','system-check'):
             return JSONResponse({'error':'Не найдено'},404)
         if action in ('sync','production-refresh'):
             start,end=date.fromisoformat(payload['start']),date.fromisoformat(payload['end'])
