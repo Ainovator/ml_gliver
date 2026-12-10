@@ -28,7 +28,7 @@ class Record:
 
 
 def row_factory(cursor):
-    names = [c.name for c in cursor.description]
+    names = [c.name for c in cursor.description] if cursor.description else []
     return lambda values: Record(names, values)
 
 
