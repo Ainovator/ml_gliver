@@ -148,7 +148,8 @@ for(const b of document.querySelectorAll('[data-sort]'))b.addEventListener('clic
 $('prev').addEventListener('click',()=>{page--;renderTable(selected());});$('next').addEventListener('click',()=>{page++;renderTable(selected());});
 $('close-dialog').addEventListener('click',()=>$('product-dialog').close());
 $('product-dialog').addEventListener('click',e=>{if(e.target===$('product-dialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();}});
-window.addEventListener('resize',()=>{if(monthlyData.length)renderMonthly(monthlyData);if(data)draw(selected());});
+// Plotly resizes its own canvas; rebuilding the surface here interrupts camera gestures.
+window.addEventListener('resize',()=>{if(monthlyData.length)renderMonthly(monthlyData);if(data&&view!=='3d')draw(selected());});
 async function load(){try{const monthly=await fetch('/api/production-monthly');if(!monthly.ok)throw Error('HTTP '+monthly.status);monthlyData=await monthly.json();if(monthlyData.length!==12)throw Error('В месячном отчёте должно быть 12 месяцев');renderMonthly(monthlyData);const response=await fetch('/api/production-time');if(!response.ok)throw Error('HTTP '+response.status);data=await response.json();
  for(const[id,field]of [['product-type','product_type'],['comfort','comfort_group']])for(const value of [...new Set(data.rows.map(r=>r[field]))].sort((a,b)=>a.localeCompare(b,'ru'))){const option=document.createElement('option');option.value=value;option.textContent=value;$(id).append(option);}
  if(data.rows.some(r=>r.product_type==='Прямой диван'))$('product-type').value='Прямой диван';if(data.rows.some(r=>r.comfort_group==='Комфорт'))$('comfort').value='Комфорт';

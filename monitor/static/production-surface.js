@@ -85,13 +85,13 @@ window.ProductionSurface={
     text:s.valid.map(r=>esc(r.product)),hovertemplate:'%{text}<br>%{x} × %{y} мм<br>%{z:.2f} '+unit+'<extra>'+names[kind]+'</extra>'});
   }
   const layout={margin:{l:0,r:0,t:10,b:0},paper_bgcolor:'white',font:{family:'Arial, sans-serif',color:'#42546b'},showlegend:kinds.length>1,
-   uirevision:'time-surface',scene:{uirevision:'time-surface',dragmode:'orbit',aspectmode:'manual',aspectratio:{x:1.3,y:1,z:.85},
+   uirevision:'time-surface',scene:{uirevision:'time-surface',dragmode:'turntable',aspectmode:'manual',aspectratio:{x:1.3,y:1,z:.85},
     xaxis:{title:{text:'Ширина, мм'},gridcolor:'#dae2ed',showbackground:true,backgroundcolor:'#f5f8fc'},
     yaxis:{title:{text:'Глубина, мм'},gridcolor:'#dae2ed',showbackground:true,backgroundcolor:'#f5f8fc'},
     zaxis:{title:{text:'Время, '+unit},rangemode:'tozero',gridcolor:'#dae2ed',showbackground:true,backgroundcolor:'#f5f8fc'},
-    camera:{eye:{x:1.6,y:1.7,z:1.1}}},
+    camera:{eye:{x:1.6,y:1.7,z:1.1},center:{x:0,y:0,z:0},up:{x:0,y:0,z:1}}},
    annotations:traces.length?[]:[{text:'Нет данных для выбранных параметров',showarrow:false,x:.5,y:.5,xref:'paper',yref:'paper'}]};
-  await Plotly.react(container,traces,layout,{responsive:true,displaylogo:false,scrollZoom:true,modeBarButtonsToRemove:['toImage']});
+  await Plotly.react(container,traces,layout,{responsive:true,displaylogo:false,scrollZoom:true,modeBarButtonsToRemove:['toImage','pan3d','orbitRotation']});
   return series;
  }
 };
